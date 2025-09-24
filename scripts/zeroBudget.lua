@@ -1,5 +1,4 @@
--- moneyZero.lua
--- Ustawia środki gracza (farmy gracza) na 0 przy starcie (wykonywane raz)
+
 
 local MoneyZero = {}
 MoneyZero.done = false
@@ -20,7 +19,6 @@ function MoneyZero:update(dt)
 
     local currentMoney = nil
 
-    -- różne sposoby pobrania aktualnego stanu konta farmy (zgodnie z różnymi wersjami API)
     if g_farmManager ~= nil then
         if g_farmManager.getFarmById ~= nil then
             local f = g_farmManager:getFarmById(farmId)
@@ -41,7 +39,6 @@ function MoneyZero:update(dt)
         currentMoney = g_currentMission:getFarmMoney(farmId)
     end
 
-    -- jeśli nie uda się pobrać salda — spróbuj odczytać bezpośrednio z mission table jako ostateczność
     if currentMoney == nil then
         if g_currentMission.farms ~= nil and g_currentMission.farms[farmId] ~= nil then
             currentMoney = g_currentMission.farms[farmId].money
@@ -53,11 +50,9 @@ function MoneyZero:update(dt)
     end
 
     if currentMoney ~= 0 then
-        -- preferowane: użycie oficjalnej funkcji addMoney (może zaakceptować nil jako moneyType)
         if g_currentMission ~= nil and g_currentMission.addMoney ~= nil then
             g_currentMission:addMoney(-currentMoney, farmId, nil, true)
         else
-            -- fallback: bezpośrednie ustawienie pola (może nie być idealne, ale działa w niektórych wersjach)
             if g_farmManager ~= nil and g_farmManager.farms ~= nil and g_farmManager.farms[farmId] ~= nil then
                 g_farmManager.farms[farmId].money = 0
             elseif g_currentMission.farms ~= nil and g_currentMission.farms[farmId] ~= nil then
