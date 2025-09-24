@@ -1,0 +1,14 @@
+<modDesc descVersion="69">
+  <title>Zero Budget Start</title>
+  <author>Fanfinlandi</author>
+  <version>1.0.0.0</version>
+  <iconFilename>coins.png</iconFilename>
+  <description>Start a new game with zero budget.</description>
+  <category>gameplay</category>
+  
+
+    
+  <extraSourceFiles>
+    <sourceFile filename="scripts/zeroBudget.lua"/>
+  </extraSourceFiles>
+</modDesc>
